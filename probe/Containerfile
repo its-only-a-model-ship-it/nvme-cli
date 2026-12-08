@@ -1,0 +1,4 @@
+ARG FEDORA
+FROM registry.fedoraproject.org/fedora:${FEDORA}
+RUN dnf install -y systemd systemd-resolved avahi avahi-tools iproute procps-ng && dnf clean all
+CMD ["/usr/sbin/init"]
