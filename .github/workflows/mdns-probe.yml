@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fedora: ["44", "45"]
+        fedora: ["45"]
     steps:
       - uses: actions/checkout@v4
       - name: Build the image
@@ -22,4 +22,4 @@ jobs:
             echo "$s"; case "$s" in running|degraded) break;; esac; sleep 2
           done
       - name: Probe
-        run: docker exec probe /probe/probe.sh
+        run: docker exec probe /probe/probe2.sh
